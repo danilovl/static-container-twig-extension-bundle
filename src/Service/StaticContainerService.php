@@ -3,14 +3,17 @@
 namespace Danilovl\StaticContainerTwigExtensionBundle\Service;
 
 use Danilovl\StaticContainerTwigExtensionBundle\Interfaces\StaticContainerServiceInterface;
+use OutOfBoundsException;
+use Symfony\Contracts\Service\ResetInterface;
 
-class StaticContainerService implements StaticContainerServiceInterface
+class StaticContainerService implements StaticContainerServiceInterface, ResetInterface
 {
     private array $container = [];
 
     public function create(string $key, mixed $value = null): void
     {
-        if ($this->has($key)) {
+        $has = $this->has($key);
+        if ($has) {
             return;
         }
 
@@ -29,11 +32,23 @@ class StaticContainerService implements StaticContainerServiceInterface
 
     public function get(string $key): mixed
     {
+        $has = $this->has($key);
+        if (!$has) {
+            $message = sprintf('Static container key "%s" does not exist.', $key);
+
+            throw new OutOfBoundsException($message);
+        }
+
         return $this->container[$key];
     }
 
     public function remove(string $key): void
     {
         unset($this->container[$key]);
+    }
+
+    public function reset(): void
+    {
+        $this->container = [];
     }
 }
