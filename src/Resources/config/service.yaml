@@ -1,5 +1,7 @@
 services:
   Danilovl\StaticContainerTwigExtensionBundle\Service\StaticContainerService:
     public: true
+    tags:
+      - { name: kernel.reset, method: reset }
 
   Danilovl\StaticContainerTwigExtensionBundle\Interfaces\StaticContainerServiceInterface: '@Danilovl\StaticContainerTwigExtensionBundle\Service\StaticContainerService'

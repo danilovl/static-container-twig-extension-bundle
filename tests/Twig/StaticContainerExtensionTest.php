@@ -16,9 +16,10 @@ class StaticContainerExtensionTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->twig = new Environment(new FilesystemLoader, [
+        $options = [
             'cache' => __DIR__ . '/../../var/cache/twig-test',
-        ]);
+        ];
+        $this->twig = new Environment(new FilesystemLoader, $options);
 
         $renderServiceExtension = new StaticContainerExtension(new StaticContainerService);
         $this->twig->addExtension($renderServiceExtension);
